@@ -21,10 +21,12 @@ Use Python 3.11 or later.
 
 Open a terminal in the project folder and run:
 
+```markdown
 ```bash
-pip install -r requirements.txt 
+pip install -r requirements.txt
 
-bash```
+
+
 
 ### Agents
 
