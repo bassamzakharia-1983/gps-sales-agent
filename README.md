@@ -11,6 +11,20 @@ draft.
 
 This project was developed as a university course capstone project.
 
+## How to Run
+
+### 1. Install Python
+
+Use Python 3.11 or later.
+
+### 2. Install the required packages
+
+Open a terminal in the project folder and run:
+
+```bash
+pip install -r requirements.txt
+
+
 ## Agents
 
 The system contains four agents:
