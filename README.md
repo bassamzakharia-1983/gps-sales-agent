@@ -21,29 +21,60 @@ Use Python 3.11 or later.
 
 Open a terminal in the project folder and run:
 
-```markdown
 ```bash
 pip install -r requirements.txt
+```
 
+### 3. Install and run Ollama
 
+Install Ollama and make sure the Qwen 2.5 7B model is available:
 
+```bash
+ollama pull qwen2.5:7b
+```
 
-### Agents
+Then start Ollama:
+
+```bash
+ollama serve
+```
+
+### 4. Run the project
+
+Run:
+
+```bash
+python main.py
+```
+
+The system will run the prospecting pipeline and generate an outreach draft.
+
+### 5. Run the tests
+
+Run:
+
+```bash
+pytest tests/test_system.py -v
+```
+
+The tests check qualification, safety, and outreach validation.
+
+## Agents
 
 The system contains four agents:
 
-1. Lead Discovery Agent
+1. **Lead Discovery Agent**
    - Finds potential companies based on industry and location.
 
-2. Company Research Agent
+2. **Company Research Agent**
    - Collects company information and identifies a potential
      decision-maker.
 
-3. Qualification and Prioritization Agent
+3. **Qualification and Prioritization Agent**
    - Scores the lead based on fleet size, industry, available evidence,
      and decision-maker information.
 
-4. Outreach Agent
+4. **Outreach Agent**
    - Uses a local LLM to generate a short personalized sales message.
 
 ## Tools
@@ -61,7 +92,9 @@ outreach drafts.
 
 Lead information is stored in:
 
+```text
 data/leads.json
+```
 
 This provides simple shared memory between pipeline runs.
 
@@ -77,6 +110,15 @@ It checks that:
 - The decision-maker name is included.
 
 The system only creates outreach drafts. It does not send emails.
+
+## Limitations
+
+This project uses demo company data for the course demonstration.
+The company search, research, and decision-maker tools are simplified
+examples and are not connected to live commercial databases.
+
+The system generates outreach drafts only. It does not send emails or
+contact companies automatically.
 
 ## Project Structure
 
@@ -96,3 +138,4 @@ gps_sales_project/
 │
 └── tests/
     └── test_system.py
+```
